@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SafeHer Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <!-- Leaflet Map -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!--==================== SIDEBAR ====================-->
+   <button type="button"
+        class="btn"
+        onclick="window.location.href='login.html'">
+    Login
+</button>
+
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i class='bx bxs-shield-heart'></i>
+            </div>
+
+            <div>
+
+                <h2>SafeHer</h2>
+
+                <p>Her Safety, Our Priority</p>
+
+            </div>
+
+        </div>
+
+        <ul class="menu">
+
+            <li class="active">
+                <a href="#">
+                    <i class='bx bx-grid-alt'></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class='bx bx-map'></i>
+                    Plan My Route
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class='bx bx-current-location'></i>
+                    Live Tracking
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class='bx bx-group'></i>
+                    My Contacts
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class='bx bx-bell'></i>
+                    Safety Alerts
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class='bx bx-shield'></i>
+                    Safety Tips
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class='bx bx-error-circle'></i>
+                    Report Incident
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class='bx bx-cog'></i>
+                    Settings
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- SOS CARD -->
+
+        <div class="sidebar-sos">
+
+            <h3>In Emergency?</h3>
+
+            <p>
+                Press the SOS button to instantly
+                alert your emergency contacts.
+            </p>
+
+            <button class="big-sos">
+                SOS
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!--==================== MAIN ====================-->
+
+    <main class="main">
+
+        <!--==================== NAVBAR ====================-->
+
+        <header class="navbar">
+
+            <div class="nav-left">
+
+                <ul>
+
+                    <li class="active">
+                        <i class='bx bx-home'></i>
+                        Home
+                    </li>
+
+                    <li>
+                        <i class='bx bx-map-pin'></i>
+                        Safe Route
+                    </li>
+
+                    <li>
+                        <i class='bx bx-navigation'></i>
+                        Live Tracking
+                    </li>
+
+                    <li>
+                        <i class='bx bx-shield-quarter'></i>
+                        Safety Zones
+                    </li>
+
+                    <li>
+                        <i class='bx bx-book'></i>
+                        Resources
+                    </li>
+
+                    <li>
+                        <i class='bx bx-info-circle'></i>
+                        About Us
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="nav-right">
+
+                <div class="notification">
+
+                    <i class='bx bx-bell'></i>
+
+                    <span>3</span>
+
+                </div>
+
+                <div class="profile">
+
+                    <img src="https://i.pravatar.cc/100?img=32">
+
+                    <div>
+
+                        <h4>Hi, Ananya</h4>
+
+                    </div>
+
+                    <i class='bx bx-chevron-down'></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!--==================== SEARCH BAR START ====================-->
+
+        <section class="search-section">
+            <div class="search-card">
+
+    <div class="search-header">
+        <h2>Plan Your Safe Journey</h2>
+        <p>Find the safest route with real-time monitoring.</p>
+    </div>
+
+    <div class="route-inputs">
+
+        <div class="input-box">
+            <label>Current Location</label>
+            <div class="input-field">
+                <i class='bx bx-current-location'></i>
+                <input type="text" placeholder="Enter current location">
+            </div>
+        </div>
+
+        <div class="input-box">
+            <label>Destination</label>
+            <div class="input-field">
+                <i class='bx bx-map'></i>
+                <input type="text" placeholder="Enter destination">
+            </div>
+        </div>
+
+        <button class="route-btn">
+            <i class='bx bx-navigation'></i>
+            Find Safe Route
+        </button>
+
+    </div>
+
+</div>
+
+<!--================ MAP + RIGHT PANEL =================-->
+
+<div class="dashboard-grid">
+
+    <!-- MAP -->
+
+    <div class="map-card">
+
+        <div class="card-title">
+
+            <h3>Safe Route Map</h3>
+
+            <span>Live</span>
+
+        </div>
+
+        <div id="map"></div>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+
+    <div class="right-panel">
+
+        <!-- Tracking -->
+
+        <div class="tracking-card">
+
+            <h3>Live Tracking</h3>
+
+            <div class="tracking-status">
+
+                <div class="pulse"></div>
+
+                <div>
+
+                    <h4>Tracking Active</h4>
+
+                    <p>Your trusted contacts can see your location.</p>
+
+                </div>
+
+            </div>
+
+            <button class="stop-btn">
+
+                Stop Tracking
+
+            </button>
+
+        </div>
+
+        <!-- CONTACTS -->
+        <button onclick="pickContacts()">Select Emergency Contacts</button>
+
+        <div class="contacts-card">
+
+            <h3>Emergency Contacts</h3>
+
+            <div class="contact">
+
+                <img src="https://i.pravatar.cc/60?img=12">
+
+                <div>
+
+                    <h4>Mom</h4>
+
+                    <span>Online</span>
+
+                </div>
+
+            </div>
+
+            <div class="contact">
+
+                <img src="https://i.pravatar.cc/60?img=24">
+
+                <div>
+
+                    <h4>Dad</h4>
+
+                    <span>Available</span>
+
+                </div>
+
+            </div>
+
+            <div class="contact">
+
+                <img src="https://i.pravatar.cc/60?img=30">
+
+                <div>
+
+                    <h4>Best Friend</h4>
+
+                    <span>Tracking</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SOS -->
+
+        <div class="sos-card">
+
+            <h3>Emergency SOS</h3>
+
+            <p>
+
+                Press only if you need immediate help.
+
+            </p>
+
+            <button class="sos-btn">
+
+                SOS
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!--================ SUMMARY CARDS =================-->
+
+<section class="summary-section">
+
+    <div class="summary-card">
+
+        <i class='bx bx-shield'></i>
+
+        <h3>Safe Score</h3>
+
+        <h2>94%</h2>
+
+        <p>Highly Safe Route</p>
+
+    </div>
+
+    <div class="summary-card">
+
+        <i class='bx bx-time-five'></i>
+
+        <h3>Estimated Time</h3>
+
+        <h2>22 Min</h2>
+
+        <p>Traffic Normal</p>
+
+    </div>
+
+    <div class="summary-card">
+
+        <i class='bx bx-map-alt'></i>
+
+        <h3>Distance</h3>
+
+        <h2>8.4 km</h2>
+
+        <p>Shortest Safe Route</p>
+
+    </div>
+
+    <div class="summary-card">
+
+        <i class='bx bx-check-circle'></i>
+
+        <h3>Street Lights</h3>
+
+        <h2>96%</h2>
+
+        <p>Well Lit Roads</p>
+
+    </div>
+
+</section>
+<!-- ================= SAFETY TIPS ================= -->
+
+<section class="tips-section">
+
+    <div class="section-heading">
+        <h2>Safety Tips</h2>
+        <p>Stay aware and travel confidently.</p>
+    </div>
+
+    <div class="tips-grid">
+
+        <div class="tip-card">
+            <i class='bx bx-check-shield'></i>
+            <h3>Share Live Location</h3>
+            <p>Always share your live location with trusted contacts while traveling.</p>
+        </div>
+
+        <div class="tip-card">
+            <i class='bx bx-street-view'></i>
+            <h3>Choose Well-Lit Roads</h3>
+            <p>Prefer routes with street lights and CCTV surveillance.</p>
+        </div>
+
+        <div class="tip-card">
+            <i class='bx bx-phone-call'></i>
+            <h3>Emergency Contacts</h3>
+            <p>Keep emergency numbers updated and accessible.</p>
+        </div>
+
+        <div class="tip-card">
+            <i class='bx bx-map'></i>
+            <h3>Verify Your Route</h3>
+            <p>Always check the suggested safe route before starting your journey.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= RECENT ALERTS ================= -->
+
+<section class="alerts-section">
+
+    <div class="section-heading">
+        <h2>Recent Alerts</h2>
+        <p>Latest notifications around your area.</p>
+    </div>
+
+    <div class="alerts-list">
+
+        <div class="alert-card">
+            <div class="alert-icon">
+                <i class='bx bx-error-circle'></i>
+            </div>
+
+            <div class="alert-content">
+                <h4>Road Construction</h4>
+                <p>Main Street is temporarily closed. Alternate safe route suggested.</p>
+            </div>
+        </div>
+
+        <div class="alert-card">
+            <div class="alert-icon">
+                <i class='bx bx-shield-quarter'></i>
+            </div>
+
+            <div class="alert-content">
+                <h4>Safe Zone Nearby</h4>
+                <p>A police assistance booth is available within 500 meters.</p>
+            </div>
+        </div>
+
+        <div class="alert-card">
+            <div class="alert-icon">
+                <i class='bx bx-bell'></i>
+            </div>
+
+            <div class="alert-content">
+                <h4>Weather Alert</h4>
+                <p>Heavy rainfall expected after 8 PM. Travel with caution.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features-section">
+
+    <div class="feature-card">
+        <i class='bx bx-navigation'></i>
+        <h3>Smart Navigation</h3>
+        <p>AI-powered safest route recommendation.</p>
+    </div>
+
+    <div class="feature-card">
+        <i class='bx bx-map-pin'></i>
+        <h3>Geo Fencing</h3>
+        <p>Receive alerts when entering unsafe areas.</p>
+    </div>
+
+    <div class="feature-card">
+        <i class='bx bx-group'></i>
+        <h3>Trusted Contacts</h3>
+        <p>Notify family and friends instantly.</p>
+    </div>
+
+    <div class="feature-card">
+        <i class='bx bx-alarm'></i>
+        <h3>Emergency SOS</h3>
+        <p>One tap sends your live location immediately.</p>
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <p>
+        © 2026 SafeHer Dashboard |
+        Designed with ❤️ for Women's Safety
+    </p>
+
+</footer>
+
+</section>
+
+</main>
+
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<!-- Main JS -->
+<script src="script.js"></script>
+<script type="module" src="firebase.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
